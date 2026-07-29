@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: greenwheel
+    description: "Raw CSV data loaded via dbt seed."
+    schema: "{{ target.schema }}"
+    tables:
+      - name: raw_users
+        columns:
+          - name: user_id
+            description: "Unique identifier for each user."
+            tests:
+              - unique
+              - not_null
+      - name: raw_bikes
+        columns:
+          - name: bike_id
+            description: "Unique identifier for each bike."
+            tests:
+              - unique
+              - not_null
+      - name: raw_trips
+        columns:
+          - name: trip_id
+            description: "Unique identifier for each trip."
+            tests:
+              - unique
+              - not_null
+
+models:
+  - name: stg_users
+    description: "Cleaned user data: names uppercased and emails lowercased."
+  - name: stg_bikes
+    description: "Cleaned bike data with model_type renamed to bike_model."
+  - name: fct_bike_usage
+    description: "One row per bike with total trips, total cost, and total minutes ridden."
