@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: best_dividend_tickers
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: dividend_amount
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+      - name: ex_dividend_date
+        tests:
+          - dbt_expectations.expect_column_values_to_be_of_type:
+              column_type: date
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 1
+      - dbt_expectations.expect_column_distinct_count_to_equal:
+          column_name: symbol
+          value: 2          # exactly 2 best tickers
