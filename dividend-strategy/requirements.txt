@@ -6,3 +6,5 @@ dbt-postgres
 great-expectations
 pytest
 pytest-cov
+prefect
+prefect
