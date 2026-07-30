@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+gx/uncommitted/
+.coverage
+coverage.xml
+.pytest_cache/
